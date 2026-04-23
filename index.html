@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Video AI Upload</title>
+</head>
+<body>
+
+<h2>Upload Video</h2>
+
+<form id="form">
+  <input type="file" name="video" required />
+  <button type="submit">Upload</button>
+</form>
+
+<h3>Result:</h3>
+<pre id="result"></pre>
+
+<script>
+document.getElementById("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.target);
+
+  document.getElementById("result").innerText = "Uploading... ⏳";
+
+  try {
+    const res = await fetch("/upload", { // 👈 localhost नहीं लिखना
+      method: "POST",
+      body: formData
+    });
+
+    const data = await res.json();
+
+    document.getElementById("result").innerText =
+      JSON.stringify(data, null, 2);
+
+  } catch (err) {
+    document.getElementById("result").innerText = "Error ❌";
+  }
+});
+</script>
+
+</body>
+</html>
